@@ -1,4 +1,4 @@
-name: Repo faolligini saqlash
+﻿name: Repo faolligini saqlash
 
 # GitHub ommaviy repolarda 60 kun harakatsizlikdan keyin jadval (schedule) ish oqimlarini
 # o'chirib qo'yadi. Haftada bir marta heartbeat.txt ni yangilab, repo faol turishini ta'minlaymiz.
@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Reponi olish
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Vaqtni yozib qo'yish
         run: |
