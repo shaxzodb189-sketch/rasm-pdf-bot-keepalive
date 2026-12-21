@@ -1,0 +1,32 @@
+name: Repo faolligini saqlash
+
+# GitHub ommaviy repolarda 60 kun harakatsizlikdan keyin jadval (schedule) ish oqimlarini
+# o'chirib qo'yadi. Haftada bir marta heartbeat.txt ni yangilab, repo faol turishini ta'minlaymiz.
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Reponi olish
+        uses: actions/checkout@v4
+
+      - name: Vaqtni yozib qo'yish
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > heartbeat.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add heartbeat.txt
+          if git diff --cached --quiet; then
+            echo "O'zgarish yo'q"
+          else
+            git commit -m "Heartbeat: $(date -u +%Y-%m-%d)"
+            git push
+          fi
